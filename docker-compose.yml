@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  # C++ Chat Server
+  chat-server:
+    build: ../Cpp-Multi-client-Chat-Server
+    container_name: chat-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./logs:/app/logs
+    networks:
+      - chat-network
+
+  # Python Monitor (Sidecar)
+  monitor:
+    build: .
+    container_name: chat-monitor
+    depends_on:
+      - chat-server
+    volumes:
+      - ./logs:/logs:ro
+    environment:
+      - SERVER_HOST=chat-server
+      - SERVER_PORT=8080
+    networks:
+      - chat-network
+    command: python monitor.py health --continuous --interval 30
+
+networks:
+  chat-network:
+    driver: bridge

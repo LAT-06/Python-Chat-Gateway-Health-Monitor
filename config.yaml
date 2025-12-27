@@ -1,0 +1,39 @@
+# Python Chat Gateway & Health Monitor Configuration
+
+# Chat Server Connection Settings
+server:
+  host: "127.0.0.1"
+  port: 8080
+  timeout: 5 # Connection timeout in seconds
+
+# Health Check Settings
+health_check:
+  enabled: true
+  interval: 30 # Health check interval in seconds
+  retries: 3 # Number of retries before marking as unhealthy
+  timeout: 3 # Timeout for each health check in seconds
+
+# Logging Settings
+logging:
+  level: "INFO" # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "monitor.log"
+  max_size: 10485760 # 10MB
+  backup_count: 5
+
+# Server Log Settings
+server_logs:
+  path: "../Cpp-Multi-client-Chat-Server/server.log"
+  parse_lines: 100 # Number of lines to parse by default
+
+# Monitoring Commands
+commands:
+  ping: "PING"
+  status: "STATUS"
+  shutdown: "SHUTDOWN"
+
+# Alert Settings (for future enhancement)
+alerts:
+  enabled: false
+  email_notifications: false
+  slack_webhook: ""
